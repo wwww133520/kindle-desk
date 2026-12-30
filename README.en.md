@@ -6,11 +6,11 @@
 
 ![Kindle Desk](assets/cover.png)
 
-[Download the PW4 ARM package](https://github.com/wwww133520/kindle-desk/releases/tag/v1.0.0-beta)
+[Download the PW4 ARM package](https://github.com/wwww133520/kindle-desk/releases/tag/v1.0.0)
 
 **For a jailbroken Kindle Paperwhite 4.** The dashboard runs on the reader. The clock, calendar and saved notes work offline. Forecasts need internet access, and phone management uses your local network.
 
-> v1.0.0-beta · Chinese UI · Beijing time · 59 mainland Chinese cities. The cover is a generated illustration. The app previews use sample data and a generic location label.
+> v1.0.0 · Tested on a jailbroken Kindle Paperwhite 4 · Chinese UI · Beijing time · 59 mainland Chinese cities. The cover is a generated illustration. The app previews use sample data and a generic location label.
 
 ## Tap the time to switch faces
 

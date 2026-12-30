@@ -6,11 +6,11 @@
 
 ![Kindle Desk](assets/cover.png)
 
-[下载 PW4 安装包](https://github.com/wwww133520/kindle-desk/releases/tag/v1.0.0-beta)
+[下载 PW4 安装包](https://github.com/wwww133520/kindle-desk/releases/tag/v1.0.0)
 
 **适用于已越狱的 Kindle Paperwhite 4。** 看板在 Kindle 上独立运行，电脑关机后仍可使用。时钟、日历和已有便签离线可用。天气需要联网，手机管理需要同一局域网。
 
-> 预发布候选 · 中文界面 · 北京时间 · 支持中国大陆 59 个城市。封面为生成的场景效果图。下方界面由程序渲染，使用示例数据，城市名统一显示为「本地」。
+> v1.0.0 正式版 · 已在越狱的 Kindle Paperwhite 4 上通过真机功能测试 · 中文界面 · 北京时间 · 支持中国大陆 59 个城市。封面为生成的场景效果图。下方界面由程序渲染，使用示例数据，城市名统一显示为「本地」。
 
 ## 轻点时间，切换三种钟面
 
