@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="512" height="512" role="img" aria-labelledby="title">
+<title id="title">Kindle Desk — page clock</title>
+<rect x="4" y="4" width="248" height="248" rx="57" fill="#191916" stroke="#f7f3ea" stroke-width="5"/>
+<path fill="#f7f3ea" d="M37 63Q78 53 119 75V199Q81 178 37 187Z M219 63Q178 53 137 75V199Q175 178 219 187Z"/>
+<path d="M76 103 128 139 182 90" fill="none" stroke="#191916" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="128" cy="139" r="17" fill="#191916"/><circle cx="128" cy="139" r="7" fill="#f7f3ea"/>
+</svg>

@@ -1,0 +1,11 @@
+/build/
+/src/generated/
+/config/regions/cn/cities.h
+config/regions/cn/lunar.h
+/node_modules/
+__pycache__/
+*.pyc
+/tests/*-run/
+/tests/*-run*/
+/tests/qa32-*/
+/tests/preview35-fixture/

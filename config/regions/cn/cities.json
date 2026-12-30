@@ -1,0 +1,415 @@
+[
+  {
+    "name": "徐州",
+    "region": "江苏",
+    "lat": 34.204,
+    "lon": 117.284,
+    "geonameId": 10630003
+  },
+  {
+    "name": "苏州",
+    "region": "江苏",
+    "lat": 31.304,
+    "lon": 120.595,
+    "geonameId": 1886760
+  },
+  {
+    "name": "南京",
+    "region": "江苏",
+    "lat": 32.062,
+    "lon": 118.778,
+    "geonameId": 1799962
+  },
+  {
+    "name": "无锡",
+    "region": "江苏",
+    "lat": 31.569,
+    "lon": 120.289,
+    "geonameId": 1790923
+  },
+  {
+    "name": "连云港",
+    "region": "江苏",
+    "lat": 34.598,
+    "lon": 119.216,
+    "geonameId": 10859300
+  },
+  {
+    "name": "上海",
+    "region": "上海",
+    "lat": 31.222,
+    "lon": 121.458,
+    "geonameId": 1796236
+  },
+  {
+    "name": "北京",
+    "region": "北京",
+    "lat": 39.907,
+    "lon": 116.397,
+    "geonameId": 1816670
+  },
+  {
+    "name": "杭州",
+    "region": "浙江",
+    "lat": 30.294,
+    "lon": 120.161,
+    "geonameId": 1808926
+  },
+  {
+    "name": "深圳",
+    "region": "广东",
+    "lat": 22.546,
+    "lon": 114.068,
+    "geonameId": 1795565
+  },
+  {
+    "name": "广州",
+    "region": "广东",
+    "lat": 23.117,
+    "lon": 113.25,
+    "geonameId": 1809858
+  },
+  {
+    "name": "天津",
+    "region": "天津",
+    "lat": 39.142,
+    "lon": 117.177,
+    "geonameId": 1792947
+  },
+  {
+    "name": "重庆",
+    "region": "重庆",
+    "lat": 29.56,
+    "lon": 106.558,
+    "geonameId": 1814906
+  },
+  {
+    "name": "石家庄",
+    "region": "河北",
+    "lat": 38.041,
+    "lon": 114.479,
+    "geonameId": 1795270
+  },
+  {
+    "name": "太原",
+    "region": "山西",
+    "lat": 37.869,
+    "lon": 112.56,
+    "geonameId": 1793511
+  },
+  {
+    "name": "呼和浩特",
+    "region": "内蒙古",
+    "lat": 40.811,
+    "lon": 111.652,
+    "geonameId": 2036892
+  },
+  {
+    "name": "沈阳",
+    "region": "辽宁",
+    "lat": 41.792,
+    "lon": 123.433,
+    "geonameId": 2034937
+  },
+  {
+    "name": "大连",
+    "region": "辽宁",
+    "lat": 38.912,
+    "lon": 121.602,
+    "geonameId": 1814087
+  },
+  {
+    "name": "长春",
+    "region": "吉林",
+    "lat": 43.88,
+    "lon": 125.323,
+    "geonameId": 2038180
+  },
+  {
+    "name": "哈尔滨",
+    "region": "黑龙江",
+    "lat": 45.75,
+    "lon": 126.65,
+    "geonameId": 2037013
+  },
+  {
+    "name": "合肥",
+    "region": "安徽",
+    "lat": 31.864,
+    "lon": 117.281,
+    "geonameId": 1808722
+  },
+  {
+    "name": "福州",
+    "region": "福建",
+    "lat": 26.061,
+    "lon": 119.306,
+    "geonameId": 1810821
+  },
+  {
+    "name": "厦门",
+    "region": "福建",
+    "lat": 24.48,
+    "lon": 118.082,
+    "geonameId": 1790645
+  },
+  {
+    "name": "南昌",
+    "region": "江西",
+    "lat": 28.684,
+    "lon": 115.853,
+    "geonameId": 1800163
+  },
+  {
+    "name": "济南",
+    "region": "山东",
+    "lat": 36.668,
+    "lon": 116.997,
+    "geonameId": 1805753
+  },
+  {
+    "name": "青岛",
+    "region": "山东",
+    "lat": 36.065,
+    "lon": 120.38,
+    "geonameId": 1797929
+  },
+  {
+    "name": "郑州",
+    "region": "河南",
+    "lat": 34.758,
+    "lon": 113.649,
+    "geonameId": 1784658
+  },
+  {
+    "name": "武汉",
+    "region": "湖北",
+    "lat": 30.583,
+    "lon": 114.267,
+    "geonameId": 1791247
+  },
+  {
+    "name": "长沙",
+    "region": "湖南",
+    "lat": 28.199,
+    "lon": 112.971,
+    "geonameId": 1815577
+  },
+  {
+    "name": "南宁",
+    "region": "广西",
+    "lat": 22.817,
+    "lon": 108.317,
+    "geonameId": 1799869
+  },
+  {
+    "name": "海口",
+    "region": "海南",
+    "lat": 20.034,
+    "lon": 110.347,
+    "geonameId": 1809078
+  },
+  {
+    "name": "成都",
+    "region": "四川",
+    "lat": 30.667,
+    "lon": 104.067,
+    "geonameId": 1815286
+  },
+  {
+    "name": "贵阳",
+    "region": "贵州",
+    "lat": 26.583,
+    "lon": 106.717,
+    "geonameId": 1809461
+  },
+  {
+    "name": "昆明",
+    "region": "云南",
+    "lat": 25.039,
+    "lon": 102.718,
+    "geonameId": 1804651
+  },
+  {
+    "name": "拉萨",
+    "region": "西藏",
+    "lat": 29.65,
+    "lon": 91.1,
+    "geonameId": 1280737
+  },
+  {
+    "name": "西安",
+    "region": "陕西",
+    "lat": 34.258,
+    "lon": 108.929,
+    "geonameId": 1790630
+  },
+  {
+    "name": "兰州",
+    "region": "甘肃",
+    "lat": 36.057,
+    "lon": 103.84,
+    "geonameId": 1804430
+  },
+  {
+    "name": "西宁",
+    "region": "青海",
+    "lat": 36.626,
+    "lon": 101.757,
+    "geonameId": 1788852
+  },
+  {
+    "name": "银川",
+    "region": "宁夏",
+    "lat": 38.468,
+    "lon": 106.273,
+    "geonameId": 1786657
+  },
+  {
+    "name": "乌鲁木齐",
+    "region": "新疆",
+    "lat": 43.801,
+    "lon": 87.6,
+    "geonameId": 1529102
+  },
+  {
+    "name": "珠海",
+    "region": "广东",
+    "lat": 22.277,
+    "lon": 113.568,
+    "geonameId": 1790437
+  },
+  {
+    "name": "佛山",
+    "region": "广东",
+    "lat": 23.027,
+    "lon": 113.131,
+    "geonameId": 1811103
+  },
+  {
+    "name": "东莞",
+    "region": "广东",
+    "lat": 23.018,
+    "lon": 113.749,
+    "geonameId": 1812545
+  },
+  {
+    "name": "宁波",
+    "region": "浙江",
+    "lat": 29.878,
+    "lon": 121.549,
+    "geonameId": 1799397
+  },
+  {
+    "name": "温州",
+    "region": "浙江",
+    "lat": 27.999,
+    "lon": 120.667,
+    "geonameId": 1791388
+  },
+  {
+    "name": "常州",
+    "region": "江苏",
+    "lat": 31.774,
+    "lon": 119.954,
+    "geonameId": 1815456
+  },
+  {
+    "name": "扬州",
+    "region": "江苏",
+    "lat": 32.397,
+    "lon": 119.436,
+    "geonameId": 1787227
+  },
+  {
+    "name": "绍兴",
+    "region": "浙江",
+    "lat": 30.002,
+    "lon": 120.579,
+    "geonameId": 1795855
+  },
+  {
+    "name": "嘉兴",
+    "region": "浙江",
+    "lat": 30.752,
+    "lon": 120.75,
+    "geonameId": 1805953
+  },
+  {
+    "name": "烟台",
+    "region": "山东",
+    "lat": 37.476,
+    "lon": 121.441,
+    "geonameId": 1787093
+  },
+  {
+    "name": "威海",
+    "region": "山东",
+    "lat": 37.509,
+    "lon": 122.114,
+    "geonameId": 1791673
+  },
+  {
+    "name": "洛阳",
+    "region": "河南",
+    "lat": 34.673,
+    "lon": 112.437,
+    "geonameId": 1801792
+  },
+  {
+    "name": "开封",
+    "region": "河南",
+    "lat": 34.799,
+    "lon": 114.307,
+    "geonameId": 1804879
+  },
+  {
+    "name": "桂林",
+    "region": "广西",
+    "lat": 25.28,
+    "lon": 110.296,
+    "geonameId": 1809498
+  },
+  {
+    "name": "三亚",
+    "region": "海南",
+    "lat": 18.254,
+    "lon": 109.509,
+    "geonameId": 1796556
+  },
+  {
+    "name": "吉林",
+    "region": "吉林",
+    "lat": 43.847,
+    "lon": 126.561,
+    "geonameId": 2036502
+  },
+  {
+    "name": "保定",
+    "region": "河北",
+    "lat": 38.873,
+    "lon": 115.462,
+    "geonameId": 1816971
+  },
+  {
+    "name": "唐山",
+    "region": "河北",
+    "lat": 39.644,
+    "lon": 118.183,
+    "geonameId": 1793346
+  },
+  {
+    "name": "包头",
+    "region": "内蒙古",
+    "lat": 40.652,
+    "lon": 109.844,
+    "geonameId": 2038432
+  },
+  {
+    "name": "大同",
+    "region": "山西",
+    "lat": 40.094,
+    "lon": 113.291,
+    "geonameId": 2037799
+  }
+]

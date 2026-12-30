@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "note": "Minimum horizontal clearance inside the frame; measured with the generated glyph widths at the on-device text size.",
+  "labels": [
+    { "name": "navigation labels", "size": 36, "text": "首页", "available": 150 },
+    { "name": "calendar previous month", "size": 36, "text": "上个月", "available": 170 },
+    { "name": "calendar next month", "size": 36, "text": "下个月", "available": 170 },
+    { "name": "calendar today", "size": 36, "text": "今天", "available": 120 },
+    { "name": "focus primary start", "size": 36, "text": "开始", "available": 360 },
+    { "name": "focus primary pause", "size": 36, "text": "暂停", "available": 360 },
+    { "name": "focus primary resume", "size": 36, "text": "继续", "available": 360 },
+    { "name": "focus primary again", "size": 36, "text": "再来一轮", "available": 360 },
+    { "name": "focus secondary reset", "size": 36, "text": "重置", "available": 360 },
+    { "name": "focus secondary end", "size": 36, "text": "结束", "available": 360 },
+    { "name": "focus secondary confirm", "size": 36, "text": "确定", "available": 360 },
+    { "name": "todo complete", "size": 36, "text": "完成", "available": 138 },
+    { "name": "todo snooze", "size": 36, "text": "稍后", "available": 138 },
+    { "name": "pure clock return", "size": 36, "text": "返回桌面", "available": 480 },
+    { "name": "settings pure on", "size": 36, "text": "开启", "available": 320 },
+    { "name": "settings pure off", "size": 36, "text": "关闭", "available": 320 },
+    { "name": "settings layout", "size": 36, "text": "首页布局", "available": 450 },
+    { "name": "tasks close management", "size": 36, "text": "关闭管理", "available": 315 },
+    { "name": "tasks open management", "size": 36, "text": "手机管理", "available": 315 },
+    { "name": "wellness main action", "size": 36, "text": "已活动", "available": 200 },
+    { "name": "layout reset", "size": 36, "text": "恢复默认", "available": 300 },
+    { "name": "layout back", "size": 36, "text": "返回设置", "available": 300 },
+    { "name": "focus minute unit", "size": 58, "text": "分钟", "available": 180 },
+    { "name": "longest configured city", "size": 46, "text": "乌鲁木齐", "available": 260 }
+  ]
+}

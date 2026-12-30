@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "project": "Noto CJK",
+  "upstream": "https://github.com/notofonts/noto-cjk",
+  "pinned_commit": "f8d157532fbfaeda587e826d4cd5b21a49186f7c",
+  "release": "Sans2.004",
+  "license": "SIL Open Font License 1.1",
+  "license_file": "fonts/LICENSE.txt",
+  "license_source": "https://raw.githubusercontent.com/notofonts/noto-cjk/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/LICENSE",
+  "copyright_from_font_metadata": "© 2014-2021 Adobe (http://www.adobe.com/).",
+  "download_path": "Sans/OTF/SimplifiedChinese",
+  "fonts": {
+    "regular": {
+      "file": "fonts/NotoSansCJKsc-Regular.otf",
+      "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+      "bytes": 16437364,
+      "family": "Noto Sans CJK SC",
+      "style": "Regular",
+      "source_url": "https://raw.githubusercontent.com/notofonts/noto-cjk/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf"
+    },
+    "bold": {
+      "file": "fonts/NotoSansCJKsc-Bold.otf",
+      "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+      "bytes": 17002248,
+      "family": "Noto Sans CJK SC",
+      "style": "Bold",
+      "source_url": "https://raw.githubusercontent.com/notofonts/noto-cjk/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Bold.otf"
+    }
+  }
+}

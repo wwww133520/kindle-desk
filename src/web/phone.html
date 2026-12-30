@@ -1,0 +1,298 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kindle Desk · 局域网管理</title>
+<style>*{box-sizing:border-box}body{font:16px system-ui;margin:0 auto;padding:24px 18px;max-width:600px;color:#191919}h1{font-size:32px;margin:8px 0 16px}h2{font-size:22px;margin:20px 0 10px}small,p{color:#555;line-height:1.6}button,input{font:inherit;padding:13px;border-radius:10px;border:1px solid #aaa;background:white;color:#111;min-width:0}button{cursor:pointer}input{width:100%}button.primary{background:#171717;color:white;white-space:nowrap}form,article,footer{display:flex;align-items:center;gap:10px}article{border-top:1px solid #ddd;padding:15px 0}article button{border:0;padding:8px;text-align:left;overflow-wrap:anywhere}article > button:first-child{font-size:24px}article button+button{flex:1}.done{text-decoration:line-through;color:#666}footer{margin-top:18px;justify-content:space-between}#status{min-height:26px;margin:14px 0}canvas{width:100%;margin:20px 0;border:1px solid #ddd}#count{font-weight:bold}button:disabled{opacity:.5}.on{background:#171717;color:#fff;border-color:#171717}#appearance,#work,#important{border-top:1px solid #ddd;margin-top:24px;padding-top:6px}#appearance p{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#appearance button{padding:8px 12px}.timegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}.timegrid label{display:flex;flex-direction:column;font-size:14px;color:#555;gap:4px}.event{display:flex;align-items:center;gap:8px;border-top:1px solid #ddd;padding:12px 0;flex-wrap:wrap}.event .copy{flex:1;min-width:150px}.event b{display:block;overflow-wrap:anywhere}.event small{display:block}.event button{padding:8px 10px}#eventEditor label{display:block;margin-bottom:10px}#eventEditor input[type=date]{margin-top:4px}#eventPreview{margin:10px 0;height:auto}#important p{margin:10px 0}#eventCount{font-weight:bold}.notebar{display:flex;align-items:center;justify-content:space-between;gap:10px}.notebar p{margin:12px 0}.note{flex-wrap:wrap;align-items:flex-start;gap:6px}.note .note-copy{flex:1;min-width:150px}.note .note-title{display:block;width:100%;border:0;padding:6px 4px;text-align:left;font-size:16px;overflow-wrap:anywhere}.note .note-tick{border:0;background:white;padding:6px}.note-meta{display:block;color:#555;font-size:13px;line-height:1.4}.note-actions{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%;justify-content:flex-end}.note-actions button{flex:0 0 auto;border:1px solid #aaa;padding:8px 10px;text-align:center;font-size:14px}.note.done .note-title{text-decoration:line-through;color:#666}</style>
+<style>#place,#pureMode,#focusToday{border-top:1px solid #ddd;margin-top:24px;padding-top:6px}.citysearch{display:flex;align-items:center;gap:10px}.citysearch button{white-space:nowrap}.city-result{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px}.city-result.on{border-color:#171717;background:#171717;color:#fff}#cityConfirm{border:1px solid #171717;border-radius:10px;padding:12px;margin-top:12px}#cityConfirm p{display:flex;gap:10px;margin:8px 0}#cityHint{margin:8px 0}#cityResults{max-height:320px;overflow:auto}#focusStats{font-weight:bold}</style>
+<small>Kindle Desk　／　局域网管理</small><h1>日常清单</h1>
+<form id="auth"><input id="pin" placeholder="屏幕上的 6 位配对码" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required><button class="primary">连接</button></form>
+<p role="status" id="status">仅在可信 Wi-Fi 下使用，连接未加密。</p>
+<section hidden id="panel"><div class="notebar"><p id="count"></p><button id="addNote" class="primary" onclick="edit(-1)">＋ 添加便签</button></div><div id="list"></div><footer><button onclick="refreshAll()">刷新</button><button onclick="disconnect()">断开手机</button></footer>
+<section id="work"><h2>工作时间</h2><div class="timegrid"><label>上班<input id="workStart" type="time" step="60" required></label><label>下班<input id="workEnd" type="time" step="60" required></label><label>午休开始<input id="workLunchStart" type="time" step="60" required></label><label>午休结束<input id="workLunchEnd" type="time" step="60" required></label></div><p><button class="primary" onclick="saveWork()">保存工作时间</button></p><small>北京时间。午休开始与结束相同表示无午休；下班须晚于上班。保存后同步到 Kindle“进度”页。</small></section>
+<section id="appearance"><h2>显示设置</h2><p>主题：<button data-k="theme" data-v="0">白底</button><button data-k="theme" data-v="1">黑底</button></p><p>钟面：<button data-k="style" data-v="0">极简数字</button><button data-k="style" data-v="1">翻页</button><button data-k="style" data-v="2">指针</button></p><p>天气刷新：<button data-k="rate" data-v="0">15 分钟</button><button data-k="rate" data-v="1">30 分钟</button><button data-k="rate" data-v="2">60 分钟</button></p></section>
+<section id="important"><h2>重要日期</h2><p id="eventCount"></p><div id="eventList"></div><p><button id="addEvent" onclick="openEvent(-1)">＋ 添加重要日期</button></p><small>最多 6 项，设备显示最近 3 项；标题最多 16 个字符，以预览为准。</small></section>
+<section id="place"><h2>天气城市</h2><p id="placeCurrent">当前城市：江苏 · 徐州</p><div class="citysearch"><input id="citySearch" placeholder="搜索城市或省份，如 苏州 / 广东" autocomplete="off"><button id="citySearchBtn" type="button" onclick="citySearch()">搜索</button></div><p id="cityHint" role="status"></p><div id="cityResults"></div><div id="cityConfirm" hidden><p id="cityConfirmText"></p><small>保存后 Kindle 首页和天气页都会显示这个城市；每个城市使用单独的天气缓存，断网时不会把旧城市天气显示成新城市。</small><p><button id="cityApply" class="primary" type="button" onclick="confirmCity()">确认并保存</button><button id="cityCancel" type="button" onclick="cancelCity()">取消</button></p></div></section>
+<section id="pureMode"><h2>下班纯时钟</h2><p><button id="pureToggle" type="button" onclick="togglePure()">关闭</button> <span id="pureState">关闭</span></p><small>默认关闭。开启后，非工作时段显示大时钟；工作日上班时自动恢复桌面，休息日、节假日保持纯钟，调休补班仍按工作时间。纯钟仍显示便签提醒，支持手动返回桌面；长按 3 秒退出始终可用。</small></section>
+<section id="focusToday"><h2>今日专注</h2><p id="focusStats">今日专注 0 分钟 · 完成 0 次</p><small>暂停不计时；提前结束只记录已专注分钟、不计完成；跨日按北京时间分摊到两天；重开不会重复计数。</small></section></section>
+<section hidden id="editor"><input id="label" maxlength="40" placeholder="输入便签内容"><canvas id="preview" width="960" height="56"></canvas><small>以预览为准，最多 24 个字符。点击已发送的便签文字即可编辑；要在首页或手机删除，请用“删除”。</small><p id="editorHint" role="status"></p><footer><button onclick="cancelEdit()">取消</button><button id="editorSave" class="primary" onclick="submitEdit()">保存</button></footer></section>
+<section hidden id="eventEditor"><h2 id="eventHeading">添加重要日期</h2><label>日期（年-月-日）<input id="eventDate" type="date" min="2020-01-01" max="2099-12-31" required></label><input id="eventTitle" maxlength="16" placeholder="例如：项目截止 / 家人生日" autocomplete="off"><canvas id="eventPreview" width="480" height="40"></canvas><small>以预览为准，最多 16 个字符；文字需能放下。保存后立即同步到 Kindle。</small><footer><button onclick="cancelEvent()">取消</button><button class="primary" onclick="submitEvent()">保存</button></footer></section>
+<p>在 Kindle 上点“关闭管理”可停止服务。开启 10 分钟后自动关闭。</p>
+<p class="credit">天气数据：<a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>（CC BY 4.0）</p>
+<script>
+const $=s=>document.getElementById(s),say=t=>{$('status').textContent=t;if($('editorHint'))$('editorHint').textContent=t}
+let rev='',notes=[],editing=null,pending=false,connected=false,sending=false
+let srev='',theme=0,style=0,rate=1
+let cityId=0,pure=0,cityPending=null,focusToday={minutes:0,sessions:0}
+const CITY_CATALOG=[/*CITY_CATALOG_START*/{"name":"徐州","region":"江苏"},{"name":"苏州","region":"江苏"},{"name":"南京","region":"江苏"},{"name":"无锡","region":"江苏"},{"name":"连云港","region":"江苏"},{"name":"上海","region":"上海"},{"name":"北京","region":"北京"},{"name":"杭州","region":"浙江"},{"name":"深圳","region":"广东"},{"name":"广州","region":"广东"},{"name":"天津","region":"天津"},{"name":"重庆","region":"重庆"},{"name":"石家庄","region":"河北"},{"name":"太原","region":"山西"},{"name":"呼和浩特","region":"内蒙古"},{"name":"沈阳","region":"辽宁"},{"name":"大连","region":"辽宁"},{"name":"长春","region":"吉林"},{"name":"哈尔滨","region":"黑龙江"},{"name":"合肥","region":"安徽"},{"name":"福州","region":"福建"},{"name":"厦门","region":"福建"},{"name":"南昌","region":"江西"},{"name":"济南","region":"山东"},{"name":"青岛","region":"山东"},{"name":"郑州","region":"河南"},{"name":"武汉","region":"湖北"},{"name":"长沙","region":"湖南"},{"name":"南宁","region":"广西"},{"name":"海口","region":"海南"},{"name":"成都","region":"四川"},{"name":"贵阳","region":"贵州"},{"name":"昆明","region":"云南"},{"name":"拉萨","region":"西藏"},{"name":"西安","region":"陕西"},{"name":"兰州","region":"甘肃"},{"name":"西宁","region":"青海"},{"name":"银川","region":"宁夏"},{"name":"乌鲁木齐","region":"新疆"},{"name":"珠海","region":"广东"},{"name":"佛山","region":"广东"},{"name":"东莞","region":"广东"},{"name":"宁波","region":"浙江"},{"name":"温州","region":"浙江"},{"name":"常州","region":"江苏"},{"name":"扬州","region":"江苏"},{"name":"绍兴","region":"浙江"},{"name":"嘉兴","region":"浙江"},{"name":"烟台","region":"山东"},{"name":"威海","region":"山东"},{"name":"洛阳","region":"河南"},{"name":"开封","region":"河南"},{"name":"桂林","region":"广西"},{"name":"三亚","region":"海南"},{"name":"吉林","region":"吉林"},{"name":"保定","region":"河北"},{"name":"唐山","region":"河北"},{"name":"包头","region":"内蒙古"},{"name":"大同","region":"山西"}/*CITY_CATALOG_END*/]
+let work={start:'08:30',end:'17:30',ls:'12:00',le:'13:30'},workDirty=false
+let events=[],eventEditing=null
+let generation=0,current=null
+let inflight='',queued=null
+const c=$('preview').getContext('2d'),ec=$('eventPreview').getContext('2d')
+const font='normal 36px "Noto Sans CJK SC", "Noto Sans SC", system-ui, sans-serif'
+function draw(){
+ const t=$('label').value.trim()
+ c.fillStyle='white';c.fillRect(0,0,960,56);c.font=font;c.fillStyle='black';c.textBaseline='middle';c.textAlign='center';c.fillText(t,480,28)
+ return Array.from(t).length<=24&&c.measureText(t).width<950
+}
+$('label').oninput=()=>say(draw()?'编辑便签':'文字过长，请缩短')
+function bitmap(){
+ const pixels=c.getImageData(0,0,960,56).data,b=new Uint8Array(6720)
+ for(let i=0;i<53760;i++)if(pixels[i*4]<145)b[i>>3]|=1<<(i%8)
+ return b
+}
+function edit(i){
+ if(i>=0&&!notes.find(n=>n.idx===i))return say('该便签已变化，请刷新')
+ if(pending){
+  if(inflight==='R'&&current){generation++;current.abort();current=null;pending=false;inflight=''}
+  else{queued={k:'openNote',i};say('正在同步，马上打开编辑…');return}
+ }
+ editing=i;$('panel').hidden=true;$('editor').hidden=false;const nt=i<0?null:notes.find(n=>n.idx===i);$('label').value=nt?nt.title:'';draw();$('label').focus();say(i<0?'添加便签':'编辑便签')
+}
+function setSending(v){sending=v;const b=$('editorSave');if(b){b.disabled=v;b.textContent=v?'发送中…':'保存'}}
+function cancelEdit(){setSending(false);editing=null;$('panel').hidden=false;$('editor').hidden=true;sync()}
+function deleteNote(i){if(pending&&inflight!=='R')return say('正在同步，请稍候');if(confirm('删除这张便签？'))sendJob('E'+i+'0','',new Uint8Array(6720))}
+function submitEdit(){
+ if(editing===null)return
+ if(sending)return say('正在发送便签，请稍候…')
+ try{
+  const t=$('label').value.trim();if(!t||!draw())return say('请输入不超过 24 个字符的内容')
+  const img=bitmap();setSending(true);say('正在发送便签…')
+  if(editing<0)sendJob('C',t,img);else sendJob('E'+editing+'0',t,img)
+ }catch(e){setSending(false);say('发送失败：'+(e&&e.message?e.message:e))}
+}
+function pad4(n){n=Math.max(0,Math.min(1439,Math.round(n)));return String(n).padStart(4,'0')}
+function toMin(s){const a=/^(\d{2}):(\d{2})$/.exec(s||'');if(!a)return -1;const h=+a[1],m=+a[2];return h<24&&m<60?h*60+m:-1}
+function hhmm(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+function paintWork(){
+ if(workDirty)return
+ $('workStart').value=work.start;$('workEnd').value=work.end;$('workLunchStart').value=work.ls;$('workLunchEnd').value=work.le
+}
+function saveWork(){
+ const a=toMin($('workStart').value),b=toMin($('workEnd').value),l1=toMin($('workLunchStart').value),l2=toMin($('workLunchEnd').value)
+ if(a<0||b<0||l1<0||l2<0)return say('请填写完整的工作时间')
+ if(a>=b)return say('下班时间须晚于上班时间')
+ if(l1>l2||l1<a||l2>b||(b-a)<=(l2-l1))return say('午休须在班次内，且须保留工作时间')
+ workDirty=false;sendJob('W'+pad4(a)+pad4(b)+pad4(l1)+pad4(l2));say('正在保存工作时间')
+}
+;['workStart','workEnd','workLunchStart','workLunchEnd'].forEach(id=>$(id).addEventListener('input',()=>{workDirty=true;say('工作时间已修改，点击“保存工作时间”')}))
+function todayStr(){return new Date(Date.now()+28800000).toISOString().slice(0,10)}
+function eventDays(date){return Math.round((Date.parse(date+'T00:00:00Z')-Date.parse(todayStr()+'T00:00:00Z'))/86400000)}
+function eventLeft(date){const d=eventDays(date);return d>0?'还有 '+d+' 天':d==0?'今天':'已过 '+(-d)+' 天'}
+function eventOrder(){return events.slice().sort((a,b)=>{const x=eventDays(a.date),y=eventDays(b.date);return (x>=0?x:1e6-x)-(y>=0?y:1e6-y)})}
+function paintEvents(){
+ $('eventCount').textContent='已录入 '+events.length+' / 6'
+ $('eventList').replaceChildren()
+ if(!events.length){const p=document.createElement('p');p.textContent='暂无重要日期';$('eventList').append(p);return}
+ eventOrder().forEach(e=>{
+  const row=document.createElement('div');row.className='event';row.dataset.idx=String(e.idx)
+  const copy=document.createElement('div');copy.className='copy'
+  const b=document.createElement('b');b.textContent=e.title
+  const small=document.createElement('small');small.textContent=e.date+' · '+eventLeft(e.date)
+  const editBtn=document.createElement('button');editBtn.type='button';editBtn.textContent='编辑';editBtn.onclick=()=>openEvent(e.idx)
+  const delBtn=document.createElement('button');delBtn.type='button';delBtn.textContent='删除';delBtn.onclick=()=>removeEvent(e.idx)
+  copy.append(b,small);row.append(copy,editBtn,delBtn);$('eventList').append(row)
+ })
+}
+function drawEvent(){
+ const t=$('eventTitle').value.trim();ec.fillStyle='white';ec.fillRect(0,0,480,40);ec.font=font;ec.fillStyle='black';ec.textBaseline='middle';ec.textAlign='center';ec.fillText(t,240,20)
+ return Array.from(t).length<=16&&t.length>0&&ec.measureText(t).width<=466
+}
+function eventBitmap(){
+ const d=ec.getImageData(0,0,480,40).data,b=new Uint8Array(2400)
+ for(let i=0;i<19200;i++)if(d[i*4]<145)b[i>>3]|=1<<(i%8)
+ return b
+}
+$('eventTitle').oninput=()=>say($('eventTitle').value.trim()?(drawEvent()?'编辑重要日期':'标题过长或过宽，请缩短'):'请输入重要日期标题')
+function openEvent(idx){
+ if(idx>=0&&!events.some(x=>x.idx===idx))return
+ if(pending){
+  if(inflight==='R'&&current){generation++;current.abort();current=null;pending=false;inflight=''}
+  else{queued={k:'openEvent',idx};say('正在同步，马上打开编辑…');return}
+ }
+ eventEditing=idx;$('panel').hidden=true;$('eventEditor').hidden=false
+ if(idx>=0){const e=events.find(x=>x.idx===idx);if(!e){cancelEvent();return}$('eventHeading').textContent='编辑重要日期';$('eventTitle').value=e.title;$('eventDate').value=e.date;say('编辑重要日期')}
+ else{$('eventHeading').textContent='添加重要日期';$('eventTitle').value='';$('eventDate').value=todayStr();say('填写日期与标题')}
+ drawEvent();$('eventTitle').focus()
+}
+function cancelEvent(){eventEditing=null;$('panel').hidden=false;$('eventEditor').hidden=true;sync()}
+function submitEvent(){
+ const title=$('eventTitle').value.trim(),date=$('eventDate').value
+ if(!date||date<'2020-01-01'||date>'2099-12-31')return say('请选择 2020–2099 年之间的日期')
+ if(!title||!drawEvent())return say('请输入能放下的标题（最多 16 个字符）')
+ if(eventEditing===null)return
+ const op=(eventEditing<0?'A':'M'+eventEditing);sendJob(op,title,eventBitmap(),date)
+}
+function removeEvent(idx){if(pending&&inflight!=='R')return say('正在同步，请稍候');if(confirm('删除这个重要日期？'))sendJob('D'+idx)}
+let dragging=false
+function group(n){
+ if(n.done)return 4
+ const due=n.remind_at>0&&n.remind_at<=Math.floor(Date.now()/1000)
+ return (n.pinned?0:2)+(due?0:1)
+}
+function moveNote(n,t){
+ if(!t||t.idx===n.idx)return
+ if(group(n)!==group(t))return say('仅能在相同优先级内排序')
+ if(pending&&inflight!=='R')return say('正在同步，请稍候再排序')
+ sendJob('O'+n.idx+t.idx)
+}
+function addSort(actions,n){
+ const pos=notes.indexOf(n)
+ const grip=document.createElement('button')
+ grip.type='button';grip.textContent='⠿ 拖动';grip.style.touchAction='none'
+ grip.onpointerdown=e=>{
+  if(dragging||e.button!==0||pending&&inflight!=='R')return
+  if(current&&inflight==='R'){generation++;current.abort();current=null;pending=false;inflight=''}
+  dragging=true;grip.setPointerCapture(e.pointerId)
+  let target,marked
+  function hit(ev){
+   if(marked)marked.style.outline=''
+   marked=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('article.note')
+   target=marked&&notes.find(t=>t.idx===Number(marked.dataset.idx))
+   if(marked)marked.style.outline=group(n)===group(target)?'2px solid black':'2px dashed #999'
+  }
+  function finish(ev){
+   if(ev.pointerId!==e.pointerId)return
+   if(ev.type==='pointerup')hit(ev)
+   if(marked)marked.style.outline=''
+   dragging=false;grip.onpointermove=grip.onpointerup=grip.onpointercancel=grip.onlostpointercapture=null
+   if(ev.type==='pointerup')moveNote(n,target)
+  }
+  grip.onpointermove=ev=>{if(ev.clientY<65)window.scrollBy(0,-22);else if(ev.clientY>innerHeight-65)window.scrollBy(0,22);hit(ev)}
+  grip.onpointerup=grip.onpointercancel=grip.onlostpointercapture=finish
+ }
+ actions.append(grip)
+ for(const delta of [-1,1]){
+  const b=document.createElement('button'),t=notes[pos+delta]
+  b.type='button';b.textContent=delta<0?'↑':'↓';b.title=delta<0?'上移':'下移'
+  b.disabled=!t||group(n)!==group(t);b.onclick=()=>moveNote(n,t);actions.append(b)
+ }
+}
+function render(){
+ $('list').replaceChildren();let n=0,m=0
+ notes.forEach(nt=>{
+  m++;if(nt.done)n++
+  const row=document.createElement('article');row.className='note'+(nt.done?' done':'');row.dataset.idx=String(nt.idx)
+  const mark=document.createElement('button');mark.type='button';mark.className='note-tick';mark.dataset.action='toggle';mark.textContent=nt.done?'☑':'☐';mark.title=nt.done?'标为未完成':'标记完成';mark.onclick=()=>sendJob('T'+nt.idx+(nt.done?'0':'1'))
+  const copy=document.createElement('div');copy.className='note-copy'
+  const name=document.createElement('button');name.type='button';name.className='note-title'+(nt.done?' done':'');name.dataset.action='edit';name.textContent=nt.title;name.onclick=()=>edit(nt.idx)
+  const small=document.createElement('small');small.className='note-meta'
+  let parts=[nt.by?'来自手机':'来自Kindle']
+  if(nt.remind_at){const now=Math.floor(Date.now()/1000);parts.push((nt.remind_at<=now?'已提醒 ':'提醒 ')+stamp(nt.remind_at))}
+  if(nt.pinned)parts.push('已置顶');if(nt.done)parts.push('已完成')
+  small.textContent=parts.join(' · ');copy.append(name,small)
+  const actions=document.createElement('div');actions.className='note-actions'
+  const pin=document.createElement('button');pin.type='button';pin.dataset.action='pin';pin.textContent=nt.pinned?'取消置顶':'置顶';pin.onclick=()=>sendJob('P'+nt.idx+(nt.pinned?'0':'1'))
+  const snz=document.createElement('button');snz.type='button';snz.dataset.action='snooze';snz.textContent='稍后提醒';snz.disabled=nt.done;snz.onclick=()=>sendJob('Z'+nt.idx+'1')
+  const del=document.createElement('button');del.type='button';del.dataset.action='delete';del.textContent='删除';del.onclick=()=>deleteNote(nt.idx)
+  actions.style.flexWrap="wrap";actions.append(pin,snz,del);addSort(actions,nt);row.append(mark,copy,actions);$('list').append(row)
+ })
+ $('count').textContent='已完成 '+n+' / '+m
+ paintSettings();paintWork();paintEvents();paintPlace();paintFocus()
+}
+function stamp(ts){if(!ts)return '';const d=new Date(ts*1000+28800000);return d.toISOString().slice(5,16).replace('T',' ')}
+function paintSettings(){
+ document.querySelectorAll('button[data-k]').forEach(b=>{
+  const cur=b.dataset.k==='theme'?theme:b.dataset.k==='style'?style:rate
+  b.classList.toggle('on',Number(b.dataset.v)===cur)
+ })
+}
+function cityLabel(id){const c=CITY_CATALOG[id]||CITY_CATALOG[0];return c.region+' · '+c.name}
+function paintPlace(){
+ const c=CITY_CATALOG[cityId]||CITY_CATALOG[0]
+ $('placeCurrent').textContent='当前城市：'+c.region+' · '+c.name
+ $('pureToggle').textContent=pure?'关闭':'开启'
+ $('pureToggle').classList.toggle('on',pure===1);$('pureToggle').setAttribute('aria-pressed',pure===1?'true':'false')
+ $('pureState').textContent=pure?'开启':'关闭'
+ if(cityPending===null){$('cityConfirm').hidden=true}
+ else{$('cityConfirm').hidden=false;$('cityConfirmText').textContent='确认地区：'+cityLabel(cityPending)}
+ $('cityApply').disabled=cityPending===null
+}
+function paintFocus(){$('focusStats').textContent='今日专注 '+focusToday.minutes+' 分钟 · 完成 '+focusToday.sessions+' 次'}
+function citySearch(){
+ const q=$('citySearch').value.trim().toLowerCase(),box=$('cityResults');box.replaceChildren()
+ if(!q){$('cityHint').textContent='输入城市名或省份搜索';return}
+ const hit=[];CITY_CATALOG.forEach((c,i)=>{if((c.name+' '+c.region).toLowerCase().includes(q))hit.push(i)})
+ $('cityHint').textContent=hit.length?'找到 '+hit.length+' 个城市；选择后还需要确认地区并保存。':'没有找到匹配的城市，请换一个关键词。'
+ hit.slice(0,60).forEach(i=>{
+  const b=document.createElement('button');b.type='button';b.className='city-result'+(i===cityPending?' on':'');b.dataset.cityId=String(i);b.textContent=cityLabel(i)
+  b.onclick=()=>pickCity(i);box.append(b)
+ })
+}
+function pickCity(i){
+ if(!CITY_CATALOG[i])return
+ cityPending=i;paintPlace();citySearch()
+ $('cityHint').textContent='已选择 '+cityLabel(i)+'。请确认地区后保存。'
+ say('已选择 '+cityLabel(i)+'，请确认地区并保存')
+ $('cityConfirm').scrollIntoView({block:'nearest'})
+}
+function cancelCity(){cityPending=null;$('cityConfirm').hidden=true;paintPlace();say('已取消城市切换')}
+function confirmCity(){
+ if(cityPending===null)return
+ if(pending&&inflight!=='R')return say('正在同步，请稍候再保存')
+ const id=cityPending
+ say('正在保存城市…');sendJob('K'+String(id).padStart(2,'0'))
+}
+function togglePure(){
+ if(pending&&inflight!=='R')return say('正在保存，请稍候…')
+ say('正在保存下班纯时钟…');sendJob('X'+(pure?0:1))
+}
+function changeSetting(k,v){
+ let nt=theme,ns=style,nr=rate
+ if(k==='theme')nt=v;else if(k==='style')ns=v;else nr=v
+ if(nt===theme&&ns===style&&nr===rate)return
+ if(pending){
+  if(inflight==='R'&&current){generation++;current.abort();current=null;pending=false;inflight=''}
+  else{queued={k,v};return}
+ }
+ sync('S'+nt+ns+nr)
+}
+document.querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>changeSetting(b.dataset.k,Number(b.dataset.v)))
+function sendJob(op,text='',img='',date=''){
+ if(pending){
+  if(inflight==='R'&&current){generation++;current.abort();current=null;pending=false;inflight=''}
+  else{queued={op,text,img,date};return}
+ }
+ sync(op,text,img,date)
+}
+function refreshAll(){workDirty=false;sync()}
+async function sync(op='R',text='',img='',date=''){
+ if(pending)return;pending=true
+ inflight=op
+ const g=generation,ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),6500);current=ctrl
+ try{
+ const cfg='SWAMDKX'.includes(op[0])
+ const ver=cfg?srev:(op==='R'?'0':rev)
+ let payload
+ if(op[0]==='A'||op[0]==='M')payload=new Blob([$('pin').value+'\n'+ver+'\n'+op+'\n'+date+'\n'+text+'\n',img])
+ else payload=new Blob([$('pin').value+'\n'+ver+'\n'+op+'\n'+text+'\n',img||''])
+ const r=await fetch('/tasks',{method:'POST',headers:{'X-Desk':'28'},body:payload,signal:ctrl.signal})
+ if(g!==generation)return
+ if(!r.ok){if(op[0]==='O'&&r.status===409){const conflict=document.createElement('div');conflict.textContent='清单已变化，未保存排序。刷新后请重新调整「'+(notes.find(n=>n.idx===+op[1])?.title||'便签')+'」到第 '+(notes.findIndex(n=>n.idx===+op[2])+1)+' 项。点击关闭';conflict.onclick=()=>conflict.remove();$('list').before(conflict);return}if(op[0]==='C'||op[0]==='E')setSending(false);say(r.status==409?(cfg?'设置已在别处更新，请刷新后重试':'清单有变化，请取消编辑并刷新后重试'):({403:'配对码错误，请核对 Kindle 屏幕',507:'设备保存失败'})[r.status]||'请重新连接');return}
+ const body=await r.text();if(g!==generation)return
+ const a=body.split('\n');rev=a.shift()
+ const sv=(a.find(x=>x.startsWith('S '))||'').split(' ')
+ if(sv.length===5&&sv[0]==='S'){srev=sv[1];theme=Number(sv[2]);style=Number(sv[3]);rate=Number(sv[4])}
+ const wv=(a.find(x=>x.startsWith('W '))||'').split(' ')
+ if(wv.length===5&&wv[0]==='W')work={start:hhmm(+wv[1]),end:hhmm(+wv[2]),ls:hhmm(+wv[3]),le:hhmm(+wv[4])}
+ const vv=(a.find(x=>x.startsWith('V '))||'').split(' ')
+ if(vv.length===3&&vv[0]==='V'){const nid=Number(vv[1]),np=Number(vv[2]);if(nid>=0&&nid<CITY_CATALOG.length)cityId=nid;if(np===0||np===1)pure=np;if(op[0]==='K'&&cityPending!==null&&cityId===cityPending){cityPending=null;$('cityConfirm').hidden=true}}
+ const ff=(a.find(x=>x.startsWith('F '))||'').split(' ')
+ if(ff.length===3&&ff[0]==='F')focusToday={minutes:Math.max(0,Number(ff[1])||0),sessions:Math.max(0,Number(ff[2])||0)}
+ events=a.filter(x=>x.startsWith('D ')).map(x=>{const m=/^D (\d+) (\d{4}-\d{2}-\d{2}) (.*)$/.exec(x);return m?{idx:+m[1],date:m[2],title:m[3]}:null}).filter(Boolean).sort((x,y)=>x.idx-y.idx)
+ notes=a.filter(x=>x.startsWith('N ')).map(x=>{const m=/^N (\d+) ([01]) ([01]) (-?\d+) (\d+) ([01]) (.*)$/.exec(x);return m?{idx:+m[1],done:m[2]==='1',pinned:m[3]==='1',remind_at:+m[4],updated_at:+m[5],by:m[6]==='1',title:m[7]}:null}).filter(Boolean)
+ if(op[0]==='A'||op[0]==='M'||op[0]==='D'){eventEditing=null;$('eventEditor').hidden=true}
+ if(op[0]==='W')workDirty=false
+ if(op[0]==='C'||op[0]==='E'){setSending(false);editing=null;$('editor').hidden=true}
+ connected=true
+ $('auth').style.display='none'
+ if(editing===null&&eventEditing===null){$('panel').hidden=false;$('editor').hidden=true;$('eventEditor').hidden=true}
+ render();say('已同步 · 点击便签文字编辑，完成/置顶/稍后提醒均会同步')
+ }catch(e){if(g!==generation)return;if(op[0]==='C'||op[0]==='E')setSending(false);say((e&&e.name==='AbortError')?((op[0]==='C'||op[0]==='E')?'请求超时，请重试（便签未保存）':'请求超时，请重试'):'发送失败：'+((e&&e.message)?e.message:'请检查 Wi-Fi 和管理开关'));connected=false}finally{clearTimeout(timer);if(g===generation){pending=false;current=null;inflight='';if(queued){const q=queued;queued=null;if(q.k==='openNote')edit(q.i);else if(q.k==='openEvent')openEvent(q.idx);else if(q.k){let nt=theme,ns=style,nr=rate;if(q.k==='theme')nt=q.v;else if(q.k==='style')ns=q.v;else nr=q.v;if(nt!==theme||ns!==style||nr!==rate)sync('S'+nt+ns+nr)}else sync(q.op,q.text||'',q.img||'',q.date||'')}}}
+}
+function disconnect(){
+ generation++;if(current)current.abort();current=null;pending=false;inflight='';queued=null;connected=false;setSending(false);editing=null;notes=[];rev='';srev='';events=[];eventEditing=null;workDirty=false;cityId=0;pure=0;cityPending=null;focusToday={minutes:0,sessions:0}
+ $('citySearch').value='';$('cityResults').replaceChildren();$('cityConfirm').hidden=true;$('cityHint').textContent='';paintPlace();paintFocus()
+ $('panel').hidden=true;$('editor').hidden=true;$('eventEditor').hidden=true;$('auth').style.display='';$('auth').reset();$('label').value='';draw()
+ say('已断开连接。重新输入屏幕上的 6 位配对码可再次连接。');window.scrollTo(0,0)
+}
+$('auth').onsubmit=e=>{e.preventDefault();sync()}
+setInterval(()=>{if(!dragging&&connected&&editing===null&&eventEditing===null&&!document.hidden)sync()},5000)
+</script></html>

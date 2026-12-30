@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "node": "24.22.3",
+  "python": "3.12.16",
+  "pillow": "13.0.0",
+  "zig": "0.13.0",
+  "npmDevDependencies": {
+    "playwright": "1.56.1",
+    "jsqr": "1.4.0",
+    "pngjs": "7.0.0"
+  },
+  "playwrightBrowsers": {
+    "chromiumTests": "Microsoft Edge installed on the test machine",
+    "webkitTests": "Playwright WebKit installed with the pinned playwright package"
+  }
+}
